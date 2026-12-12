@@ -17,7 +17,7 @@ micrometer-core = "1.17.2"
 
 # Micronaut
 micronaut-platform = "5.2.5"
-micronaut = "5.2.22"
+micronaut = "5.3.0"
 # The Python compiler and runtime of doc-examples/example-python: only that project resolves this core version
 micronaut-python = "5.2.20"
 micronaut-logging = "2.1.0"
