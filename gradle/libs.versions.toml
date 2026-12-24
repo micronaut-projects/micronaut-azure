@@ -22,6 +22,8 @@ micronaut = "5.2.22"
 micronaut-python = "5.2.20"
 micronaut-logging = "2.1.0"
 micronaut-reactor = "4.3.0"
+micronaut-scala = "1.0.0-M3"
+scala = "3.9.0"
 micronaut-serde = "3.2.6"
 micronaut-servlet = "6.2.2"
 micronaut-test-resources = "4.3.1"
@@ -48,6 +50,10 @@ gradle-micronaut = { module = "io.micronaut.gradle:micronaut-gradle-plugin", ver
 managed-azure-functions-java-library = { module = "com.microsoft.azure.functions:azure-functions-java-library", version.ref = "managed-azure-functions-java-library" }
 managed-azure-cosmos = { module = "com.azure:azure-cosmos", version.ref = "managed-azure-cosmos" }
 managed-opentelemetry-autoconfigure = { module = "com.azure:azure-monitor-opentelemetry-autoconfigure", version.ref = "managed-opentelemetry-autoconfigure" }
+
+micronaut-inject-scala = { module = "io.micronaut.scala:micronaut-inject-scala_3.9.0", version.ref = "micronaut-scala" }
+micronaut-runtime-scala = { module = "io.micronaut.scala:micronaut-runtime-scala", version.ref = "micronaut-scala" }
+scala3-library = { module = "org.scala-lang:scala3-library_3", version.ref = "scala" }
 
 commons-codec = { module = "commons-codec:commons-codec", version.ref = "commons-codec" }
 jackson-core = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jackson-core" }
