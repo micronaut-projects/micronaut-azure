@@ -5,3 +5,6 @@ snippet::example.BlobServiceFactory[project-base="doc-examples/example", indent=
 <1> The class is a factory bean.
 <2> The method returns the singleton of `BlobServiceClient` class. Note the injected credential bean is of type https://docs.microsoft.com/en-us/java/api/com.azure.core.credential.tokencredential?view=azure-java-stable[TokenCredential]. It is an interface that provides token based credential authentication.
 <3> The client builder is used to create the client by providing the credential bean and the blob service endpoint. Note that every client builder class like https://docs.microsoft.com/en-us/java/api/com.azure.storage.blob.blobserviceclientbuilder?view=azure-java-stable[BlobServiceClientBuilder] offers additional configuration options.
+
+[.lang-typescript]
+NOTE: The methods of a `BlobServiceClient` that call Azure block. Call them where a thread may block, for example from a controller method annotated with `@ExecuteOn(TaskExecutors.BLOCKING)`, and not on an event loop.
