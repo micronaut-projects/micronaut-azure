@@ -40,6 +40,9 @@ snippet::example.JwtSigner[project-base="doc-examples/example", indent="0", sour
 <1> The `KeyVaultKeySigner` bean is injected
 <2> The payload is signed with the configured default algorithm
 
+[.lang-typescript]
+NOTE: `sign` blocks until Azure Key Vault answers. Call it where a thread may block, for example from a controller method annotated with `@ExecuteOn(TaskExecutors.BLOCKING)`, and not on an event loop.
+
 If you need to override the algorithm per call, use the overloaded method:
 
 snippet::example.JwtSigner[project-base="doc-examples/example", indent="0", source="main", tags="algorithm"]
