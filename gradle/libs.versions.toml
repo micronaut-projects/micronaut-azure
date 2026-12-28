@@ -14,7 +14,7 @@ commons-codec = "1.23.0"
 # TODO: Can be removed when azure libraries are moved to Jackson 3
 jackson-core = "2.23.0"
 # azure-cosmos 4.81.0 and 4.82.0 request micrometer-core 1.15.1
-micrometer-core = "1.17.2"
+micrometer-core = "1.18.1"
 
 # Micronaut
 micronaut-platform = "5.2.5"
