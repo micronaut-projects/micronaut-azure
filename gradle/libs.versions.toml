@@ -4,7 +4,7 @@ managed-azure-functions-java-library = "3.3.0"
 managed-azure-cosmos = "4.83.0"
 managed-opentelemetry-api = "1.67.0"
 managed-opentelemetry-autoconfigure = "1.8.0"
-azurefunctions-plugin = "1.18.0"
+azurefunctions-plugin = "1.19.0"
 jakarta-inject-api = "2.0.1"
 logback-json-classic = "0.1.5"
 system-lambda = "1.2.1"
@@ -14,21 +14,21 @@ commons-codec = "1.23.0"
 # TODO: Can be removed when azure libraries are moved to Jackson 3
 jackson-core = "2.23.1"
 # azure-cosmos 4.81.0 and 4.82.0 request micrometer-core 1.15.1
-micrometer-core = "1.17.2"
+micrometer-core = "1.18.1"
 
 # Micronaut
-micronaut-platform = "5.2.5"
+micronaut-platform = "5.2.11"
 micronaut = "5.3.3"
 # The Python compiler and runtime of doc-examples/example-python: only that project resolves this core version
 micronaut-python = "5.3.3"
 micronaut-logging = "2.1.0"
 micronaut-reactor = "4.3.0"
 micronaut-serde = "3.2.6"
-micronaut-servlet = "6.2.2"
+micronaut-servlet = "6.2.4"
 micronaut-test-resources = "4.3.1"
-micronaut-tracing = "8.3.0"
+micronaut-tracing = "8.4.0"
 micronaut-validation = "5.2.1"
-micronaut-gradle-plugin = "5.0.2"
+micronaut-gradle-plugin = "5.1.0"
 
 [libraries]
 # Core
