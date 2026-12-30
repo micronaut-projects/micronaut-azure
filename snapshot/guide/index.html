@@ -1148,6 +1148,19 @@ class BlobServiceFactory {  // <b class="conum">(1)</b>
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">@Factory
+class BlobServiceFactory: // <b class="conum">(1)</b>
+
+  @Singleton
+  def blobServiceClient(tokenCredential: TokenCredential): BlobServiceClient = // <b class="conum">(2)</b>
+    BlobServiceClientBuilder() // <b class="conum">(3)</b>
+      .credential(tokenCredential)
+      .endpoint(System.getenv("AZURE_BLOB_ENDPOINT"))
+      .buildClient()</code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -1254,6 +1267,22 @@ build = [
 </div>
 </p>
 </div>
+<div class="openblock multi-language-text lang-scala">
+<div class="content">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Scala does not use annotation processors. Set up the compiler plugin of <a href="https://micronaut-projects.github.io/micronaut-scala/latest/guide/#buildTools">Micronaut Scala</a> instead.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
 <div class="paragraph">
 <p>You can then write a function that subclasses <a href="../api/io/micronaut/azure/function/AzureFunction.html">AzureFunction</a> and it will be dependency injected when executed. For example:</p>
 </div>
@@ -1358,6 +1387,38 @@ class BlobFunction extends AzureFunction { // <b class="conum">(1)</b>
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">package example
+
+import com.microsoft.azure.functions.annotation.BlobOutput
+import com.microsoft.azure.functions.annotation.BlobTrigger
+import com.microsoft.azure.functions.annotation.FunctionName
+import com.microsoft.azure.functions.annotation.StorageAccount
+import io.micronaut.azure.function.AzureFunction
+import io.micronaut.context.event.ApplicationEvent
+import io.micronaut.context.event.ApplicationEventPublisher
+import jakarta.inject.Inject
+
+import scala.compiletime.uninitialized
+
+class BlobFunction extends AzureFunction: // <b class="conum">(1)</b>
+
+  @Inject
+  var eventPublisher: ApplicationEventPublisher[BlobFunction.BlobEvent] = uninitialized // <b class="conum">(2)</b>
+
+  @FunctionName("copy")
+  @StorageAccount("AzureWebJobsStorage")
+  @BlobOutput(name = "$return", path = "samples-output-java/{name}") // <b class="conum">(3)</b>
+  def copy(@BlobTrigger(name = "blob", path = "samples-input-java/{name}") content: String): String =
+    eventPublisher.publishEvent(BlobFunction.BlobEvent(content)) // <b class="conum">(4)</b>
+    content
+
+object BlobFunction:
+
+  class BlobEvent(content: String) extends ApplicationEvent(content)</code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -1385,7 +1446,7 @@ class BlobFunction extends AzureFunction { // <b class="conum">(1)</b>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-The Azure Functions runtime instantiates the function class itself, before any Micronaut application context (and with it the Python runtime) exists, so the class deployed as the Azure Function entry point is a Java, Kotlin or Groovy class. A Python class may extend <a href="../api/io/micronaut/azure/function/AzureFunction.html">AzureFunction</a> and the trigger annotations are emitted on the generated class, but <a href="../api/io/micronaut/azure/function/AzureFunction.html">AzureFunction</a> injects itself in its constructor, which does not populate the attributes of a Python subclass, so the beans a Python function needs would have to be looked up from <code>getApplicationContext()</code>. Write the function class in Java, Kotlin or Groovy and keep the beans it uses in Python.
+The Azure Functions runtime instantiates the function class itself, before any Micronaut application context (and with it the Python runtime) exists, so the class deployed as the Azure Function entry point is a Java, Kotlin, Groovy or Scala class. A Python class may extend <a href="../api/io/micronaut/azure/function/AzureFunction.html">AzureFunction</a> and the trigger annotations are emitted on the generated class, but <a href="../api/io/micronaut/azure/function/AzureFunction.html">AzureFunction</a> injects itself in its constructor, which does not populate the attributes of a Python subclass, so the beans a Python function needs would have to be looked up from <code>getApplicationContext()</code>. Write the function class in Java, Kotlin, Groovy or Scala and keep the beans it uses in Python.
 </td>
 </tr>
 </table>
@@ -1519,6 +1580,36 @@ class MyHttpFunction extends AzureHttpFunction { // <b class="conum">(1)</b>
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">package example
+
+import com.microsoft.azure.functions.ExecutionContext
+import com.microsoft.azure.functions.HttpMethod
+import com.microsoft.azure.functions.HttpRequestMessage
+import com.microsoft.azure.functions.HttpResponseMessage
+import com.microsoft.azure.functions.annotation.AuthorizationLevel
+import com.microsoft.azure.functions.annotation.FunctionName
+import com.microsoft.azure.functions.annotation.HttpTrigger
+import io.micronaut.azure.function.http.AzureHttpFunction
+
+import java.util.Optional
+
+class MyHttpFunction extends AzureHttpFunction: // <b class="conum">(1)</b>
+
+  @FunctionName("ExampleTrigger") // <b class="conum">(2)</b>
+  def invoke(
+    @HttpTrigger(
+      name = "req",
+      methods = Array(HttpMethod.GET, HttpMethod.POST), // <b class="conum">(3)</b>
+      route = "{*route}", // <b class="conum">(4)</b>
+      authLevel = AuthorizationLevel.ANONYMOUS) // <b class="conum">(5)</b>
+    request: HttpRequestMessage[Optional[String]], // <b class="conum">(6)</b>
+    context: ExecutionContext
+  ): HttpResponseMessage =
+    super.route(request, context) // <b class="conum">(7)</b></code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -1558,7 +1649,7 @@ class MyHttpFunction extends AzureHttpFunction { // <b class="conum">(1)</b>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-The Azure Functions runtime instantiates the function class itself, before any Micronaut application context (and with it the Python runtime) exists, so the class deployed as the Azure Function entry point is a Java, Kotlin or Groovy class. The controllers it routes to can be written in Python, which is what the <code>example-python</code> tests of this repository exercise.
+The Azure Functions runtime instantiates the function class itself, before any Micronaut application context (and with it the Python runtime) exists, so the class deployed as the Azure Function entry point is a Java, Kotlin, Groovy or Scala class. The controllers it routes to can be written in Python, which is what the <code>example-python</code> tests of this repository exercise.
 </td>
 </tr>
 </table>
@@ -1932,6 +2023,15 @@ class JwtSigner {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">@Singleton
+class JwtSigner(signer: KeyVaultKeySigner): // <b class="conum">(1)</b>
+
+  def sign(payload: Array[Byte]): Array[Byte] =
+    signer.sign("jwt-signing-key", payload) // <b class="conum">(2)</b></code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -1965,6 +2065,11 @@ class JwtSigner {
 <div class="listingblock multi-language-sample">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">byte[] signature = signer.sign("jwt-signing-key", SignatureAlgorithm.RS256, payload)</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">val signature = signer.sign("jwt-signing-key", SignatureAlgorithm.RS256, payload)</code></pre>
 </div>
 </div>
 <div class="paragraph">
