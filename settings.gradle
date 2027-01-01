@@ -31,6 +31,7 @@ include 'doc-examples:example-groovy'
 include 'doc-examples:example-kotlin'
 include 'doc-examples:example-python'
 include 'doc-examples:example-scala'
+include 'doc-examples:example-typescript'
 include("test-suite-azure-function-http-context-path")
 // include("test-suite-dockerised")
 /*
@@ -54,4 +55,6 @@ micronautBuild {
     importMicronautCatalog("micronaut-servlet")
     importMicronautCatalog("micronaut-tracing")
     importMicronautCatalog("micronaut-validation")
+    // until Micronaut Core 5.4.0 is released
+    requiresDevelopmentVersion("micronaut-core", "claude/typescript-spike-tsc-api")
 }
